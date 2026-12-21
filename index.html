@@ -3,10 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eric Luo | Portfolio</title>
-    <meta name="description" content="Portfolio of Eric Luo, CS Student at Wilfrid Laurier University." />
+    <script>
+      // Start a reload at the knot before the browser or React can restore a section.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const restoration = history.scrollRestoration
+        history.scrollRestoration = 'manual'
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+        window.addEventListener('pageshow', () => {
+          // Chrome can still apply its saved position during pageshow.
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+            history.scrollRestoration = restoration
+          })
+        }, { once: true })
+      }
+    </script>
+    <link rel="icon" href="./mark.svg" />
+    <title>Eric Luo | Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Eric Luo, CS Student at Wilfrid Laurier University."
+    />
     <meta property="og:title" content="Eric Luo | Portfolio" />
-    <meta property="og:description" content="Portfolio of Eric Luo, CS Student at Wilfrid Laurier University." />
+    <meta
+      property="og:description"
+      content="Portfolio of Eric Luo, CS Student at Wilfrid Laurier University."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>

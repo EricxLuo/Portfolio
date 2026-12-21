@@ -23,6 +23,12 @@ secrets.json
 .vercel/
 .netlify/
 
+# Local project notes at any depth, regardless of filename case
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+[Dd][Ee][Ss][Ii][Gg][Nn].[Mm][Dd]
+.impeccable/
+
 # Logs, caches, and OS files
 .DS_Store
 *.log
