@@ -25,6 +25,7 @@ export const projects = [
       'CutPilot trims raw footage and joins the clips into a rough cut that editors can preview and download.',
     tags: ['React', 'FastAPI', 'Python', 'FFmpeg'],
     href: 'https://github.com/EricxLuo/cutpilot',
+    devpost: 'https://devpost.com/software/cutpilot',
     demo: 'KEsxyBuzYfA',
     scenes: [['cutpilot.jpg', 'Frame from the CutPilot demo']],
   },

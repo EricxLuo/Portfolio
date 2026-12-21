@@ -67,9 +67,8 @@ export const smooth = (a: number, b: number, value: number) => {
 }
 
 // Join a constant-speed middle to short, tangent-matched ramps at either end.
-export function glide(start: number, end: number, progress: number) {
+export function glide(start: number, end: number, progress: number, ramp = 0.18) {
   const t = Math.max(0, Math.min(1, (progress - start) / (end - start)))
-  const ramp = 0.18
   const speed = 1 / (1 - ramp)
   if (t < ramp) return (speed * t * t) / (2 * ramp)
   if (t > 1 - ramp) return 1 - (speed * (1 - t) ** 2) / (2 * ramp)
@@ -272,10 +271,14 @@ export function createWire(compact: boolean) {
     const reach = glide(0.54, 0.812, p)
     // Start feeding the lowercase strokes before the curls come to rest.
     const er = mix(eEnd, 1, glide(0.564, 0.774, p))
-    const stem = smooth(0.746, 0.876, p)
+    const stem = glide(0.746, 0.85, p)
     const cup = smooth(0.597, 0.803, p)
-    const writeC = smooth(0.86, 0.992, p)
-    const writeO = smooth(0.783, 0.974, p)
+    // Let each loop open while the preceding upstroke is still in motion.
+    // Blend the join on the main clock so the pen doesn't ease in twice.
+    const writeC = glide(0.816, 0.995, p)
+    const writeO = glide(0.764, 0.98, p)
+    const joinC = smooth(0.816, 0.85, p)
+    const joinO = smooth(0.764, 0.803, p)
     const weight = mix(mix(66, 39, slack), 14.6, smooth(0.24, 0.61, p))
     let row = 0
     for (let index = 0; index < strokes.length; index++) {
@@ -287,7 +290,7 @@ export function createWire(compact: boolean) {
       // Return to the final crossing depths once the pen has cleared each join.
       const settle =
         index === 7 ? smooth(0.983, 1, p) : index === 6 ? smooth(0.958, 0.997, p) : smooth(0.88, 1, p)
-      const lift = index === 1 ? smooth(0.86, 0.932, p) : index === 7 ? smooth(0.971, 0.999, p) : 0
+      const lift = index === 1 ? smooth(0.831, 0.912, p) : index === 7 ? smooth(0.96, 1, p) : 0
       const radius = mix(weight, bead ? 14 : 9.65, form)
       const lineX = stacked ? (word ? -243 : 257) : 0
       const lineY = stacked ? sign * 149 : 0
@@ -354,7 +357,7 @@ export function createWire(compact: boolean) {
                 smooth(0, 0.25, stem),
               )
               if (index === 3 && writeC > 0)
-                follow(strokes[3], mix(0.491, f, writeC), pos, smooth(0, 0.12, writeC))
+                follow(strokes[3], mix(0.491, f, writeC), pos, joinC)
             }
           } else {
             over = follow(strokes[4], travel, pos)
@@ -371,7 +374,7 @@ export function createWire(compact: boolean) {
               sweep.y += pos[1] - y
               over = mix(over, depth, smooth(0, 0.3, cup))
               if (index > 5 && writeO > 0)
-                follow(strokes[6], mix(0.165, index === 6 ? f : 1, writeO), pos, smooth(0, 0.2, writeO))
+                follow(strokes[6], mix(0.165, index === 6 ? f : 1, writeO), pos, joinO)
             }
           }
           if (lift > 0) {

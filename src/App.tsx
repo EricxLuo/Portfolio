@@ -107,9 +107,8 @@ function Contact() {
   return (
     <footer id="connect">
       <div className="wrap">
-        <a href={'mailto:' + email} className="farewell" onPointerMove={magnet}>
+        <a href={'mailto:' + email} className="farewell">
           <h2>Get in touch</h2>
-          <ArrowUpRight />
         </a>
         <div className="email-row">
           <a href={'mailto:' + email} id="address">

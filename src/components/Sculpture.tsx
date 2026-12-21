@@ -241,13 +241,18 @@ export function createSculpture(canvas: HTMLCanvasElement) {
     const short = height <= 455
     const knot = 1 - smooth(0.09, 0.57, p)
     const finish = smooth(0.48, 0.96, p)
-    const write = smooth(0.4, 0.91, p)
+    const write = smooth(0.4, 1, p)
     const size = Math.min(width * 0.82, height * (short ? 0.62 : 0.72), 800)
     const ink = stacked
       ? Math.min((width * 0.9) / 610, (height * 0.36) / 600)
       : Math.min(width * 0.83, height * (short ? 1.1 : 1.34), 1450) / 1130
-    // Start early enough for the initials to fit on narrow one-line layouts.
-    const scale = mix(mix(size, logoSize, flight) * 0.001465, ink, glide(0.325, 0.89, p))
+    // Frame the initials relative to the finished name. Depending on the
+    // viewport the knot itself can be smaller or larger than the lettering.
+    const knotScale = mix(size, logoSize, flight) * 0.001465
+    // The opening clock already slows down. Keep the final zoom ramp short
+    // so the camera is still moving when the last dot lands.
+    const scriptScale = ink * mix(1.18, 1, glide(0.535, 1, p, 0.08))
+    const scale = mix(knotScale, scriptScale, smooth(0.325, 0.58, p))
     const sx = mix(width / 2, logoX, flight)
     const sy = mix(
       mix(height * (short ? 0.56 : 0.51), height * (stacked ? 0.33 : short ? 0.37 : 0.34), write),
@@ -309,7 +314,7 @@ export function createSculpture(canvas: HTMLCanvasElement) {
     const relaxing = Math.abs(lift - contact) + Math.abs(pressure - contact) > 0.001
     const strength = lift * writing
     const sway = settled * smooth(0.9, 1, p) * (1 - strength * 0.8)
-    const bob = Math.min(height * 0.004, 3.6) * sway * Math.sin(idle * 1.08)
+    const bob = Math.min(height * 0.006, 5.4) * sway * Math.sin(idle * 1.08)
     const hx = penX * strength,
       hy = penY * strength
     const approach = near * Math.exp(-((x - sx) ** 2 + (y - sy) ** 2) / 9800)
@@ -322,17 +327,17 @@ export function createSculpture(canvas: HTMLCanvasElement) {
           0.18 * Math.sin(idle * 0.81) +
           flight * approach * (x - sx) * 0.003) +
         hx * 0.04 +
-        sway * 0.052 * Math.sin(idle * 0.74),
+        sway * 0.074 * Math.sin(idle * 0.74),
       knot *
         (0.26 +
           dy * 0.42 * (1 - flight) +
           0.14 * Math.cos(idle * 0.65) +
           flight * approach * (y - sy) * 0.003) +
         hy * 0.035 +
-        sway * 0.04 * Math.cos(idle * 0.93),
+        sway * 0.056 * Math.cos(idle * 0.93),
       knot * (0.82 + 0.065 * Math.sin(idle * 0.78) + flight * (0.56 * Math.sin(spin))) +
         hx * 0.007 +
-        sway * 0.0035 * Math.sin(idle * 0.69),
+        sway * 0.005 * Math.sin(idle * 0.69),
     )
     gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT)
     gl!.uniformMatrix3fv(transform, false, rotation)

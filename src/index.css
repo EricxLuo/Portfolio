@@ -99,8 +99,7 @@ h2,
 .hero-edge,
 .show-header,
 .film-caption,
-.dialog-top,
-.farewell {
+.dialog-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -705,6 +704,8 @@ footer {
   padding-top: clamp(4rem, 10vw, 11rem);
 }
 .farewell {
+  display: block;
+  width: fit-content;
   font-size: min(14vw, 14rem);
   overflow: hidden;
   line-height: 1.15;
@@ -713,15 +714,6 @@ footer {
   font-size: inherit;
   font-weight: 425;
   letter-spacing: -0.07em;
-}
-.farewell svg {
-  color: #e7481e;
-  stroke-width: 1.15;
-  width: 0.95em;
-  transition: transform 0.45s cubic-bezier(0.18, 0.85, 0.28, 1.12);
-}
-.farewell:hover svg {
-  transform: translate(6%, -6%);
 }
 .email-row {
   gap: 1rem;
@@ -1018,9 +1010,6 @@ footer {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-link:hover svg {
     transform: translate(var(--mx, 0px), var(--my, 0px));
-  }
-  .farewell:hover svg {
-    transform: translate(calc(3 * var(--mx, 0px)), calc(3 * var(--my, 0px)));
   }
 }
 @media (max-width: 720px) {

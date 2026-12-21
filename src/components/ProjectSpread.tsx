@@ -41,10 +41,17 @@ export function ProjectSpread({ project }: { project: Project }) {
       window.open(href, '_blank', 'noopener,noreferrer')
     }
   }
-  const external = (
-    <a className="text-link" target="_blank" rel="noreferrer" href={href}>
-      {project.action || 'GitHub'} <ArrowUpRight />
-    </a>
+  const projectLinks = (
+    <>
+      <a className="text-link" target="_blank" rel="noreferrer" href={href}>
+        {project.action || 'GitHub'} <ArrowUpRight />
+      </a>
+      {project.devpost && (
+        <a className="text-link" target="_blank" rel="noreferrer" href={project.devpost}>
+          Devpost <ArrowUpRight />
+        </a>
+      )}
+    </>
   )
   return (
     <>
@@ -55,7 +62,7 @@ export function ProjectSpread({ project }: { project: Project }) {
         </div>
         <p className="summary">{project.tagline}.</p>
         <p className="stack">{tags.join('  ·  ')}</p>
-        {demo && <div className="actions">{external}</div>}
+        {demo && <div className="actions">{projectLinks}</div>}
       </div>
       <div className="project-media">
         <ReadingMorphCard
@@ -97,7 +104,7 @@ export function ProjectSpread({ project }: { project: Project }) {
               />
             )}
             <div className="actions">
-              {external}
+              {projectLinks}
               <a
                 href={'https://www.youtube.com/watch?v=' + demo}
                 target="_blank"
